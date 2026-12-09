@@ -1,4 +1,4 @@
-name: india
+name: OIDC based pipeline 
 
 on:
   push:
@@ -7,7 +7,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  pull-requests: write
+  id-token: write
+  contents: read
 
 jobs:
   my_job:
@@ -21,13 +22,10 @@ jobs:
       - name: Azure login
         uses: azure/login@v2
         with:
-          creds: |
-            {
-              "clientSecret": "EHR8Q~Hvh2QIdTRHHhHRIMCtzv7oOXp4eXvLIbia",
-              "subscriptionId": "d0144ed3-10d0-4a90-bc8c-c97202da235a",
-              "tenantId": "6c37c872-4bbd-46e1-9ab2-36d19d68bd60",
-              "clientId": "7e569ea9-bd96-4c00-8d37-0d9937870ecf"
-            }
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
