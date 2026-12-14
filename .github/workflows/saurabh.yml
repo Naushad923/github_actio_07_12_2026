@@ -50,7 +50,10 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
            name: amar_artifact
-           path: ./root_module
+           path: |
+            ./root_module/tfplan
+             ./root_module/tfplan.txt
+             
          
          
 
