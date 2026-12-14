@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  my_job:
-    name: 1st pipeline
+  job1:
+    name: CI/build
     runs-on: self-hosted
     defaults:
       run:
@@ -42,9 +42,18 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run: terraform plan
-      - name: apply
-        run: terraform apply -auto-approve
+        run: |
+         terraform plan -out= tfplan
+         terraform show -no-color tfplan > tfplan.txt
+
+      - name: artifact publish
+        uses: actions/upload-artifact@v7
+        with:
+           name: amar_artifact
+           path: ./root_module
+         
+         
+
 
 
         
