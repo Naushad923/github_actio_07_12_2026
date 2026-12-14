@@ -53,6 +53,49 @@ jobs:
            path: |
             ./root_module/tfplan
              ./root_module/tfplan.txt
+
+
+  job2:
+    needs: 
+    - job1
+    if: success()
+    name: deployment
+    runs-on: self-hosted
+    defaults:
+      run:
+        working-directory: ./root_module
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: arifact download
+        uses: actions/download-artifact@v8
+        with:
+         name: amar_artifact
+         path: ./root_module
+
+      - name: apply
+        run: terraform apply -auto-approva tfplan
+          
+
+        
              
          
          
