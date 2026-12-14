@@ -92,7 +92,7 @@ jobs:
          path: ./root_module
 
       - name: apply
-        run: terraform apply -auto-approva tfplan
+        run: terraform apply -auto-approve tfplan
           
 
         
