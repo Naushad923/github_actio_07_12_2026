@@ -9,6 +9,7 @@ on:
 permissions:
   id-token: write
   contents: read
+  issues: write
 
 jobs:
   job1:
@@ -53,12 +54,31 @@ jobs:
            path: |
             ./root_module/tfplan
              ./root_module/tfplan.txt
-
-
   job2:
+   needs: 
+   - job1
+   name: Manula Approval
+   runs-on: ubuntu-latest
+   steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+      
+    - name: Request approval
+      uses: thomasvjoseph/manual-approval@v1.0.1
+      with:
+        INPUT_TITLE: "Manual Approval Request"
+        INPUT_BODY: "Please approve or reject by commenting 'yes' or 'no'."
+        INPUT_ASSIGNEES: "Naushad923"
+        # INPUT_MIN_APPROVERS: 1
+        # INPUT_TIMEOUT: 10
+   
+  
+
+  job3:
     needs: 
     - job1
-    if: success()
+    - job2
     name: deployment
     runs-on: self-hosted
     defaults:
