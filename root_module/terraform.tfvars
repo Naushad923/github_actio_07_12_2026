@@ -12,6 +12,10 @@ location="westus"
 
 }
 
+rg3={
+name="amarrt-rg"
+location="westus"
 
+}
 
 }
