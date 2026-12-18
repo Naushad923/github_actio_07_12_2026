@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/1
+      - main
       
   pull_request:
    branches:
@@ -86,7 +87,7 @@ jobs:
     - job2
     name: deployment
     runs-on: self-hosted
-
+    if: github.ref == 'refs/heads/main'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
