@@ -3,7 +3,7 @@ name: OIDC based pipeline
 on:
   push:
     branches:
-      - main
+      - feature/1
   workflow_dispatch:
 
 defaults:
