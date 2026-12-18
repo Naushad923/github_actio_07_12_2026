@@ -109,7 +109,7 @@ jobs:
          name: amar_artifact
          path: ./root_module
 
-      - name: apply
+      - name: terraform apply 
         run: terraform apply -auto-approve tfplan
           
 
