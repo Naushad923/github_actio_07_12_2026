@@ -6,6 +6,12 @@ location="westus"
 
 }
 
+rg2={
+name="amar-rg"
+location="westus"
+
+}
+
 
 
 }
