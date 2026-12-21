@@ -12,6 +12,14 @@ location="westus"
 
 }
 
+<<<<<<< HEAD
 
+=======
+rg3={
+name="amarrt-rg"
+location="westus"
+
+}
+>>>>>>> feature/1
 
 }

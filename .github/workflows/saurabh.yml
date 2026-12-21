@@ -90,7 +90,10 @@ jobs:
     name: deployment
     runs-on: self-hosted
     if: github.ref == 'refs/heads/main'
+<<<<<<< HEAD
     environment: dev
+=======
+>>>>>>> feature/1
     steps:
       - name: Checkout
         uses: actions/checkout@v4
