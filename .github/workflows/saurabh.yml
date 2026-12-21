@@ -20,6 +20,7 @@ jobs:
   job1:
     name: CI/build
     runs-on: self-hosted
+    environment: dev
 
     steps:
       - name: Checkout
@@ -61,9 +62,11 @@ jobs:
    - job1
    name: Manula Approval
    runs-on: ubuntu-latest
+   environment: dev
    steps:
     - name: Checkout repository
       uses: actions/checkout@v4
+    
 
       
     - name: Request approval
@@ -84,6 +87,7 @@ jobs:
     name: deployment
     runs-on: self-hosted
     if: github.ref == 'refs/heads/main'
+    environment: dev
     steps:
       - name: Checkout
         uses: actions/checkout@v4
