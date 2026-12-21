@@ -24,6 +24,7 @@ jobs:
   job1:
     name: CI/build
     runs-on: self-hosted
+    environment: dev
 
     steps:
       - name: Checkout
@@ -32,7 +33,7 @@ jobs:
       - name: Azure login
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          client-id: ${{ secrets.AZURE_CLIENT_ID }} 
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
@@ -58,13 +59,14 @@ jobs:
         with:
            name: amar_artifact
            path: |
-            ./root_module/tfplan
-             ./root_module/tfplan.txt
+            ${{ vars.WORKING_DIR }}/tfplan
+             ${{ vars.WORKING_DIR }}/tfplan.txt
   job2:
    needs: 
    - job1
    name: Manula Approval
    runs-on: ubuntu-latest
+   environment: dev
    steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -75,7 +77,7 @@ jobs:
       with:
         INPUT_TITLE: "Manual Approval Request"
         INPUT_BODY: "Please approve or reject by commenting 'yes' or 'no'."
-        INPUT_ASSIGNEES: ${{vars.INPUT_ASSIGNEES_NAME}}
+        INPUT_ASSIGNEES: ${{ vars.APPROVER }}
         # INPUT_MIN_APPROVERS: 1
         # INPUT_TIMEOUT: 10
    
@@ -88,6 +90,7 @@ jobs:
     name: deployment
     runs-on: self-hosted
     if: github.ref == 'refs/heads/main'
+    environment: dev
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -112,7 +115,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
          name: amar_artifact
-         path: ./root_module
+         path: ${{ vars.WORKING_DIR }}
 
       - name: apply 
         run: terraform apply -auto-approve tfplan
