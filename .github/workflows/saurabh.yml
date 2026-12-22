@@ -4,11 +4,7 @@ on:
   push:
     branches:
       - feature/1
-      - main
-      
-  pull_request:
-   branches:
-   - main   
+      - main 
   workflow_dispatch:
 
 defaults:
