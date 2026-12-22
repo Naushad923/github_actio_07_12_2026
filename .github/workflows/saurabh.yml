@@ -1,10 +1,18 @@
 name: OIDC based pipeline 
 on:
   push:
-    branches:
-    - feature/1
-    - main 
+    # branches:
+    # - feature/1
+    # - main 
   workflow_dispatch:
+   inputs:
+    evnvironment:
+      description: select environment
+      type: choice
+      options:
+        - dev
+        - qa
+        - prod
 
 defaults:
   run:
